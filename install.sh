@@ -32,6 +32,12 @@ echo "==> stow"
 # a stock ~/.zshrc would make stow refuse; keep it as a backup
 [ -f ~/.zshrc ] && [ ! -L ~/.zshrc ] && mv ~/.zshrc ~/.zshrc.pre-dotfiles.bak
 stow --restow --target="$HOME" "${PACKAGES[@]}"
+# --no-folding: link only settings.json, or a missing ~/Library/Application Support/Code
+# would become one symlink and VS Code would write its caches into this repo
+VSCODE_USER="$HOME/Library/Application Support/Code/User"
+[ -f "$VSCODE_USER/settings.json" ] && [ ! -L "$VSCODE_USER/settings.json" ] \
+  && mv "$VSCODE_USER/settings.json" "$VSCODE_USER/settings.json.pre-dotfiles.bak"
+stow --restow --no-folding --target="$HOME" vscode
 
 echo "==> Rust"
 # the installer adds ~/.cargo/env to ~/.zshenv itself
@@ -43,5 +49,13 @@ echo "==> Python $PYTHON and tools (uv)"
 # Skipped next to a python.org install: a second copy would split python3 from its pip3.
 [ -d /Library/Frameworks/Python.framework ] || uv python install "$PYTHON" --default
 for t in "${UV_TOOLS[@]}"; do uv tool install "$t"; done   # no-op when already installed
+
+echo "==> VS Code extensions"
+CODE="/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code"
+if [ -x "$CODE" ]; then
+  while read -r ext; do "$CODE" --install-extension "$ext" >/dev/null; done < vscode-extensions.txt
+else
+  echo "VS Code not installed; install it, then re-run ./install.sh for its extensions"
+fi
 
 echo "==> done. Open a new terminal; the first zsh start downloads its plugins, the first nvim start its plugins."

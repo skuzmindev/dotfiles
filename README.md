@@ -25,6 +25,7 @@ Update everything (brew, rustup, uv tools, zsh plugins, nvim plugins) with `dotu
 | `lazygit` | `~/.config/lazygit` (zsh points `LG_CONFIG_FILE` here; macOS default is elsewhere) |
 | `tmux` | `~/.config/tmux/tmux.conf` |
 | `ghostty`, `starship` | `~/.config/ghostty`, `~/.config/starship.toml` |
+| `vscode` | `~/Library/Application Support/Code/User/settings.json` (file only, stowed with `--no-folding`). Extensions are listed in `vscode-extensions.txt`; after installing or removing one, refresh it with `code --list-extensions > vscode-extensions.txt` |
 
 ## Cheat sheet
 

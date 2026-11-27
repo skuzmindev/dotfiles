@@ -3,7 +3,7 @@ name: install
 on:
   push:
     branches: [main]
-    paths: [Brewfile, install.sh, update.sh, "zsh/**", "ghostty/**", ".github/workflows/install.yml"]
+    paths: [Brewfile, install.sh, update.sh, vscode-extensions.txt, "zsh/**", "ghostty/**", "vscode/**", ".github/workflows/install.yml"]
   pull_request:
   workflow_dispatch:
 
@@ -55,5 +55,7 @@ jobs:
             [[ "$(command -v python3)" == "$HOME/.local/bin/python3" ]] || { echo "python3 is not uv'"'"'s"; exit 1; }
             [[ -L ~/.zshrc && -f ~/.zshrc.pre-dotfiles.bak ]] || { echo "stock .zshrc was not backed up and replaced"; exit 1; }
             [[ -f ~/.config/ghostty/config && -f ~/.config/starship.toml ]] || { echo "stow links missing"; exit 1; }
+            code_dir="$HOME/Library/Application Support/Code"
+            [[ -L "$code_dir/User/settings.json" && ! -L "$code_dir" && ! -L "$code_dir/User" ]] || { echo "vscode settings not linked file-only"; exit 1; }
             dups=$(print -l $path | sort | uniq -d); [[ -z "$dups" ]] || { echo "duplicate PATH: $dups"; exit 1; }
           '

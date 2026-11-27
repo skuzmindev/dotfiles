@@ -2,6 +2,8 @@
 typeset -U path PATH
 # uv tool binaries
 path=("$HOME/.local/bin" $path)
+# VS Code's `code` command
+[ -d "/Applications/Visual Studio Code.app" ] && path+=("/Applications/Visual Studio Code.app/Contents/Resources/app/bin")
 
 PLUGINS_DIR="$HOME/.zsh/plugins"
 

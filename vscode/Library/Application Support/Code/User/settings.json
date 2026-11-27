@@ -1,0 +1,55 @@
+{
+  // --- Interface & General Settings ---
+  "workbench.colorTheme": "Light 2026",
+  "window.autoDetectColorScheme": true,
+  "workbench.iconTheme": "material-icon-theme",
+  "editor.accessibilitySupport": "on",
+  
+  // --- AI & Cloud Helpers ---
+  "claudeCode.preferredLocation": "panel",
+  "chat.agentSessions.migrateLegacyCopilotCli": true,
+  "chat.mcp.gallery.enabled": true,
+  "chat.disableAIFeatures": true,
+  
+  // --- Source Control & Serialization ---
+  "js/ts.experimental.useTsgo": true,
+  "yaml.disableSchemaDetection": [
+    "**/.github/workflows/*.yml",
+    "**/.github/workflows/*.yaml",
+    "**/.gitea/workflows/*.yml",
+    "**/.gitea/workflows/*.yaml",
+    "**/.forgejo/workflows/*.yml",
+    "**/.forgejo/workflows/*.yaml"
+  ],
+
+  // --- Python Optimization (Pylance + Ruff Setup) ---
+  "python.languageServer": "Pylance",
+  "python.analysis.enableDjangoSupport": true,
+  "python.analysis.typeCheckingMode": "basic",
+  
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "notebook.formatOnSave.enabled": true,
+  "notebook.codeActionsOnSave": {
+    "notebook.source.fixAll": "explicit",
+    "notebook.source.organizeImports": "explicit"
+  },
+
+  // --- C/C++ (Apple clang + clangd from the Command Line Tools) ---
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "clangd.arguments": [
+    "--background-index",
+    "--clang-tidy",
+    "--header-insertion=iwyu",
+    "-j=4"
+  ],
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "editor.linkedEditing": true,
+  "claudeCode.hideOnboarding": true
+}

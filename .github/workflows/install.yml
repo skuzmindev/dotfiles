@@ -1,0 +1,59 @@
+name: install
+
+on:
+  push:
+    branches: [main]
+    paths: [Brewfile, install.sh, update.sh, "zsh/**", "ghostty/**", ".github/workflows/install.yml"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: shellcheck install.sh update.sh
+
+  fresh-mac:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      # The runner image ships Homebrew, Rust and Pythons. Remove them so install.sh
+      # takes the same paths it takes on a new Mac. Xcode cannot be removed, so the
+      # Command Line Tools branch is the one step this does not cover.
+      - name: Make the runner look like a new Mac
+        run: |
+          /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/uninstall.sh)" -- --force
+          sudo rm -rf /opt/homebrew /Library/Frameworks/Python.framework
+          sudo find /usr/local/bin -lname '*Python.framework*' -delete
+          rm -rf ~/.cargo ~/.rustup ~/.local/share/uv ~/.local/bin
+          for f in ~/.zshrc ~/.zprofile ~/.zshenv; do [ -e "$f" ] && mv "$f" "$f.runner"; done
+          echo '# stock' > ~/.zshrc   # a regular file, as on a new Mac
+          # where the README tells you to clone
+          cp -R "$GITHUB_WORKSPACE" ~/dotfiles
+
+      - name: First run
+        run: ~/dotfiles/install.sh
+
+      - name: Second run installs nothing
+        run: |
+          ~/dotfiles/install.sh 2>&1 | tee second.log
+          if grep -E 'Installing |Installed |downloading ' second.log; then
+            echo "::error::second run reinstalled something"; exit 1
+          fi
+
+      - name: Login shell resolves everything
+        run: |
+          env -i HOME="$HOME" TERM=xterm zsh -lic '
+            set -e
+            for t in brew python3 cargo rustc ruff mypy pre-commit node pnpm go nvim stow; do
+              command -v "$t" >/dev/null || { echo "missing: $t"; exit 1; }
+              printf "%-11s %s\n" "$t" "$(command -v "$t")"
+            done
+            [[ "$(command -v python3)" == "$HOME/.local/bin/python3" ]] || { echo "python3 is not uv'"'"'s"; exit 1; }
+            [[ -L ~/.zshrc && -f ~/.zshrc.pre-dotfiles.bak ]] || { echo "stock .zshrc was not backed up and replaced"; exit 1; }
+            [[ -f ~/.config/ghostty/config && -f ~/.config/starship.toml ]] || { echo "stow links missing"; exit 1; }
+            dups=$(print -l $path | sort | uniq -d); [[ -z "$dups" ]] || { echo "duplicate PATH: $dups"; exit 1; }
+          '

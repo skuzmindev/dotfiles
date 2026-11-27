@@ -20,6 +20,7 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv bash)"
 # login shells need brew on PATH too, so it goes in .zprofile, not the stowed .zshrc
+# shellcheck disable=SC2016 # written literally, expanded when .zprofile runs
 grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
 
 echo "==> brew bundle"
@@ -30,7 +31,7 @@ brew bundle --file=Brewfile
 echo "==> stow"
 # a stock ~/.zshrc would make stow refuse; keep it as a backup
 [ -f ~/.zshrc ] && [ ! -L ~/.zshrc ] && mv ~/.zshrc ~/.zshrc.pre-dotfiles.bak
-stow --restow "${PACKAGES[@]}"
+stow --restow --target="$HOME" "${PACKAGES[@]}"
 
 echo "==> Rust"
 # the installer adds ~/.cargo/env to ~/.zshenv itself
@@ -41,8 +42,6 @@ echo "==> Python $PYTHON and tools (uv)"
 # --default also provides `python3`/`python`; without it a new Mac's python3 is Apple's 3.9.
 # Skipped next to a python.org install: a second copy would split python3 from its pip3.
 [ -d /Library/Frameworks/Python.framework ] || uv python install "$PYTHON" --default
-for t in "${UV_TOOLS[@]}"; do
-  uv tool list | grep -q "^$t " || uv tool install "$t"
-done
+for t in "${UV_TOOLS[@]}"; do uv tool install "$t"; done   # no-op when already installed
 
 echo "==> done. Open a new terminal; the first zsh start downloads its plugins, the first nvim start its plugins."

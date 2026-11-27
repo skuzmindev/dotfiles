@@ -1,1 +1,0 @@
-/Users/skuzmin/dotfiles/zshrc

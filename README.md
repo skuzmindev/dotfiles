@@ -5,15 +5,16 @@ I like using Ghostty as my terminal and this specific configuration was built ar
 ## Setup
 
 ```sh
-brew install stow git
+xcode-select --install   # git comes with the Command Line Tools
 git clone https://github.com/sersergious/dotfiles ~/dotfiles
-cd ~/dotfiles && brew bundle
-stow zsh starship ghostty nvim lazygit tmux
+~/dotfiles/install.sh
 ```
 
-`brew bundle` installs everything in `Brewfile` (CLI tools plus Ghostty; if Ghostty was installed manually, bundle errors on that one line, which is harmless). First `nvim` launch installs plugins, parsers and Mason tools. Machine-specific config (PATH etc.) goes in `~/.zshrc.local`, which is not tracked.
+`install.sh` is safe to re-run. It installs Homebrew and everything in `Brewfile` (shell and dev CLI tools plus Ghostty, skipped if Ghostty was installed from its website), stows every package, installs Rust with rustup, and Python 3.13 plus ruff, mypy and pre-commit with uv. Node, Go and the rest come from Homebrew; Python deliberately does not (no python.org installer). The first zsh start downloads its plugins; the first `nvim` launch installs plugins, parsers and Mason tools. Machine-specific config (PATH etc.) goes in `~/.zshrc.local`, which is not tracked.
 
-Update everything (brew, zsh plugins, nvim plugins) with `dotup`, which runs `update.sh`. It does not commit; see `GUIDE.md`.
+New to these tools? Follow `ROADMAP.md` (8-week plan) and use `GUIDE.md` as the key reference.
+
+Update everything (brew, rustup, uv tools, zsh plugins, nvim plugins) with `dotup`, which runs `update.sh`. It does not commit; see `GUIDE.md`.
 
 ## Layout
 

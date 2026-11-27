@@ -1,3 +1,8 @@
+# Several installers each add Homebrew's dirs; keep one copy of every PATH entry
+typeset -U path PATH
+# uv tool binaries
+path=("$HOME/.local/bin" $path)
+
 PLUGINS_DIR="$HOME/.zsh/plugins"
 
 ensure_plugin() {

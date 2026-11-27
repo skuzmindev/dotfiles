@@ -10,6 +10,10 @@ brew update
 brew install $(awk -F'"' '/^brew /{print $2}' Brewfile)
 brew cleanup
 
+echo "==> rust and uv tools"
+rustup update
+uv tool upgrade --all
+
 echo "==> zsh plugins"
 for d in ~/.zsh/plugins/*/; do git -C "$d" pull --ff-only; done
 

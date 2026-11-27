@@ -6,7 +6,7 @@ I like using Ghostty as my terminal and this specific configuration was built ar
 
 ```sh
 xcode-select --install   # git comes with the Command Line Tools
-git clone https://github.com/sersergious/dotfiles ~/dotfiles
+git clone https://github.com/skuzmindev/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 

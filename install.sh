@@ -43,6 +43,8 @@ echo "==> Rust"
 # the installer adds ~/.cargo/env to ~/.zshenv itself
 command -v rustup >/dev/null 2>&1 || [ -x ~/.cargo/bin/rustup ] \
   || curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+# nvim's rust extra expects rust-analyzer on PATH, not from Mason
+~/.cargo/bin/rustup component add rust-analyzer
 
 echo "==> Python $PYTHON and tools (uv)"
 # --default also provides `python3`/`python`; without it a new Mac's python3 is Apple's 3.9.

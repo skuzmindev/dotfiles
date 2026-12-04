@@ -107,7 +107,7 @@ Rule: **one change at a time, commit each**, so you can roll back.
 - [ ] **Day 1:** `lua/config/options.lua`: change one setting you care about (relative line numbers, wrap, scrolloff).
 - [ ] **Day 2:** `lua/config/keymaps.lua`: add one keymap from your annoyance list.
 - [ ] **Day 3:** `:LazyExtras`: enable two more extras that match how you work (formatting, linting, test runner, markdown, ...). Read each extra's page on lazyvim.org first.
-- [ ] **Day 4:** `lua/plugins/`: add one plugin from the web, or override a LazyVim plugin's options (use `lua/plugins/example.lua` as the template).
+- [ ] **Day 4:** `lua/plugins/`: add one plugin from the web, or override a LazyVim plugin's options (lazyvim.org/configuration/plugins has examples).
 - [ ] **Day 5:** Rex: add 1-2 key bindings to `~/.config/rex/init.lua` with `rex.bind`, then choose Reload Config in Rex.
 - [ ] **Day 6:** lazygit: browse `lazygit -c` (the default config) and set one thing in your `config.yml` (theme, paging, a custom command).
 - [ ] **Day 7:** Run `dotup`, check that everything still works, and commit the lockfile.

@@ -11,24 +11,15 @@ Rex (terminal: sessions, tabs, panes)
        └─ lazygit (git, also opens inside nvim with <Space>gg)
 ```
 
-You can learn them in any order, but this one is least painful: **shell → nvim → lazygit**.
+You can learn them in any order, but this one is least painful: **shell → nvim → lazygit**. `ROADMAP.md` turns that into a week-by-week plan.
 
 ## The rules for learning
 
 1. **Use it for real work from day one.** Tutorials fade; muscle memory comes from needing the thing.
 2. **Learn a few keys at a time.** Five new keys per day is plenty. A cheat sheet of 100 keys teaches nothing.
-3. **Don't customise yet.** Run the defaults for two weeks. Change only what repeatedly annoys you.
+3. **Don't customise yet.** Run the defaults until week 6 of `ROADMAP.md`. Change only what repeatedly annoys you.
 4. **When you do something clumsy, look up the better way once.** Holding `j` to go down 20 lines? Look up `20j`, `}` and `Ctrl-d`. Then use it.
 5. **Let the tools teach you.** which-key (nvim) and `?` (lazygit) list their own keys.
-
-## Week plan
-
-| When | Focus | Done when you can... |
-|---|---|---|
-| Day 1 | `:Tutor` in nvim (30 min) | move, delete, change, undo, save and quit without thinking |
-| Days 2-5 | Edit only in nvim | open a project, find a file, grep, jump around, edit, save |
-| Week 2 | Lazygit | commit, push, switch branch, and undo a mistake without leaving it |
-| Week 3 | Customise | add one option, one keymap and one plugin extra, and commit them |
 
 ---
 
@@ -46,6 +37,7 @@ Already set up in `zsh/.zshrc`. Things you get for free:
 | `lg` | open lazygit |
 | `z <part of a name>` | jump to a directory you've visited before (zoxide); `zi` picks from a list |
 | `bat <file>` | read a file with syntax highlighting and line numbers |
+| `Tab` | complete commands, flags, paths, branches (git, brew, gh, ...) |
 | (typing) | grey autosuggestion from history, press `→` to accept |
 
 `Alt-C` may type `ç` instead: on macOS, Option+C types `ç` unless the terminal treats Option as Alt. Turn that on in the terminal if it offers it (it also affects Option in nvim), or use `Ctrl-T`, `z` or `cd` instead.
@@ -145,7 +137,7 @@ A **buffer** is an open file. A **window** is a view onto a buffer. Tabs are rar
 | `Ctrl-h/j/k/l` | move between windows |
 | `<Space>wd` | close window |
 
-### Customising (week 4, not before)
+### Customising (week 6, not before)
 
 Everything lives in `nvim/.config/nvim/`:
 
@@ -153,7 +145,7 @@ Everything lives in `nvim/.config/nvim/`:
 |---|---|
 | `lua/config/options.lua` | settings (`vim.opt.relativenumber = false`) |
 | `lua/config/keymaps.lua` | your own keymaps |
-| `lua/plugins/*.lua` | new plugins or overrides of LazyVim's. Delete `example.lua` or edit it. |
+| `lua/plugins/*.lua` | new plugins or overrides of LazyVim's (one file per topic; examples at lazyvim.org/configuration/plugins) |
 | `:LazyExtras` | one-key toggles for language support (TypeScript, Python, Rust...) and tools. Start here before writing plugin config. |
 | `lazy-lock.json` | pinned plugin versions. Commit it. Update with `<Space>l` then `U`. |
 
@@ -253,18 +245,19 @@ dotup        # alias for ~/dotfiles/update.sh
 
 It runs, in order:
 
-1. `brew update`, then installs or upgrades only the formulae in the `Brewfile` (not everything on your machine) and cleans up old versions.
-2. `git pull --ff-only` in each zsh plugin under `~/.zsh/plugins/`.
-3. Neovim plugins (`:Lazy sync`, which includes LazyVim itself) and treesitter parsers, headless.
+1. `brew update`, then `brew bundle`: installs or upgrades only what the `Brewfile` lists (not everything on your machine), and cleans up old versions.
+2. `rustup update` and `uv tool upgrade --all` (Rust toolchain; ruff, mypy, pre-commit).
+3. `git pull --ff-only` in each zsh plugin under `~/.zsh/plugins/`.
+4. Neovim plugins (`:Lazy sync`, which includes LazyVim itself) and treesitter parsers, headless.
 
-It **never commits**. When it finishes, it prints `git status`. If `nvim/.config/nvim/lazy-lock.json` changed, open nvim and check that things still work. Then commit it (`lg` in `~/dotfiles`). The "already installed" warnings from brew are harmless.
+It **never commits**. When it finishes, it prints `git status`. If `nvim/.config/nvim/lazy-lock.json` changed, open nvim and check that things still work. Then commit it (`lg` in `~/dotfiles`).
 
 Not covered by the script, so do these by hand now and then:
 
 | What | How |
 |---|---|
 | Mason tools (language servers, formatters) | `:Mason`, then `U` |
-| Rex | updates itself; `dotup` only upgrades the Brewfile's formulae, not casks |
+| Rex | updates itself; its cask is marked auto-updating, so `brew bundle` leaves it alone |
 | LazyVim starter files (`init.lua`, `lua/config/*`) | never auto-update; skim lazyvim.org/news for breaking changes |
 
 If an nvim update breaks something:

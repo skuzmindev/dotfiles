@@ -10,7 +10,7 @@ git clone https://github.com/skuzmindev/dotfiles ~/dotfiles
 ~/dotfiles/install.sh
 ```
 
-`install.sh` is safe to re-run. It installs Homebrew and everything in `Brewfile` (shell and dev CLI tools), stows every package, installs Rust with rustup, and Python 3.13 plus ruff, mypy and pre-commit with uv. Node, Go and the rest come from Homebrew; Python deliberately does not (no python.org installer). The first zsh start downloads its plugins; the first `nvim` launch installs plugins, parsers and Mason tools. Machine-specific config (PATH etc.) goes in `~/.zshrc.local`, which is not tracked.
+`install.sh` is safe to re-run. It installs Homebrew and everything in `Brewfile` (shell and dev CLI tools plus Rex; a Rex already installed from its website is adopted by Homebrew, not replaced), stows every package, installs Rust with rustup, and Python 3.13 plus ruff, mypy and pre-commit with uv. Node, Go and the rest come from Homebrew; Python deliberately does not (no python.org installer). The first zsh start downloads its plugins; the first `nvim` launch installs plugins, parsers and Mason tools. Machine-specific config (PATH etc.) goes in `~/.zshrc.local`, which is not tracked.
 
 New to these tools? Follow `ROADMAP.md` (7-week plan) and use `GUIDE.md` as the key reference.
 
@@ -36,6 +36,13 @@ Update everything (brew, rustup, uv tools, zsh plugins, nvim plugins) with `dotu
 | `z dotf` | jump to the best-matching directory you have visited (zoxide) |
 | `zi` | pick a visited directory from a list |
 | `bat file` | show a file with syntax highlighting and line numbers |
+
+**Rex** (config: `~/.config/rex/init.lua`; after editing it, choose Reload Config in Rex)
+
+| Key | Action |
+|---|---|
+| `cmd+k` | clear the terminal |
+| `shift+cmd+k` | session picker |
 
 **Neovim / LazyVim** (`<leader>` = `Space`; press it and wait for the which-key menu)
 

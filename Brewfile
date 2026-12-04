@@ -32,3 +32,5 @@ brew "pkgconf"
 # libraries
 brew "argon2"
 brew "pango"
+
+cask "rex-app"

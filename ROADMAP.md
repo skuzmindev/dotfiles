@@ -16,7 +16,7 @@ A 7-week plan to get fluent with this setup: **Rex + zsh, Neovim (LazyVim), lazy
 
 ## Week 0: Sanity check (10 minutes, once)
 
-- [ ] Open a new terminal. `nvim --version` and `lazygit --version` both work.
+- [ ] Open a new terminal. `rex version`, `nvim --version` and `lazygit --version` all work.
 - [ ] `nvim` opens the LazyVim dashboard with no red errors. `:checkhealth` has no scary errors (the luarocks warning is fine).
 - [ ] `lg` opens lazygit inside a repo. `dotup` exists as a command.
 

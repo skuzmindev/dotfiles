@@ -24,6 +24,11 @@ eval "$(/opt/homebrew/bin/brew shellenv bash)"
 grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
 
 echo "==> brew bundle"
+# a Rex installed from its website is not a cask yet, and bundle would fail on it;
+# --adopt hands the existing app to Homebrew, or skip it if the versions differ
+if [ -d /Applications/Rex.app ] && ! brew list --cask rex-app >/dev/null 2>&1; then
+  brew install --cask --adopt rex-app || export HOMEBREW_BUNDLE_CASK_SKIP=rex-app
+fi
 brew bundle --file=Brewfile
 
 echo "==> stow"

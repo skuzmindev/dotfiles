@@ -32,7 +32,7 @@ You can learn them in any order, but this one is least painful: **shell → nvim
 
 ---
 
-## 1. Shell (zsh, starship, eza, fzf)
+## 1. Shell (zsh, starship, eza, fzf, zoxide, bat)
 
 Already set up in `zsh/.zshrc`. Things you get for free:
 
@@ -44,9 +44,13 @@ Already set up in `zsh/.zshrc`. Things you get for free:
 | `Alt-C` | fuzzy find a directory and `cd` into it |
 | `vi`, `vim` | open nvim |
 | `lg` | open lazygit |
+| `z <part of a name>` | jump to a directory you've visited before (zoxide); `zi` picks from a list |
+| `bat <file>` | read a file with syntax highlighting and line numbers |
 | (typing) | grey autosuggestion from history, press `→` to accept |
 
 `Alt-C` may type `ç` instead: on macOS, Option+C types `ç` unless the terminal treats Option as Alt. Turn that on in the terminal if it offers it (it also affects Option in nvim), or use `Ctrl-T`, `z` or `cd` instead.
+
+The prompt is starship's Pure style: directory, git branch and status, language versions inside a project, and how long the last command took; `❯` turns red after a failed command. It uses only the terminal's 16 colors, so it follows the theme in light and dark mode.
 
 ## 2. Neovim with LazyVim
 
@@ -205,7 +209,20 @@ In the commits panel:
 
 Safety net: **`z` undoes your last git action** (and `Ctrl-z` redoes), including bad rebases. Learn this before you try anything fancy.
 
-## 4. Dotfiles workflow
+## 4. Rex
+
+Rex is the terminal: a window of **sessions**, each with **tabs** split into **panes**. Sessions keep running when you close the window.
+
+| Key | Action |
+|---|---|
+| `cmd+k` | clear the terminal (as in Terminal.app, iTerm2 and Ghostty) |
+| `shift+cmd+k` | session picker (Rex's default is `cmd+k`; moved in `init.lua`) |
+
+Key bindings live in `~/.config/rex/init.lua` (`rex/` in this repo): `rex.bind("key", "action")` adds one, `rex.unbind("key")` removes one, including Rex's own. Choose Reload Config in Rex to apply a change. The `rex` command scripts Rex from the shell (sessions, tabs, panes, running commands); `rex --help` lists what it can do. Themes are under Settings > Theme.
+
+Simple habit to start: one session per project, nvim in one tab, a shell in another, lazygit in a third.
+
+## 5. Dotfiles workflow
 
 Every config is a symlink into `~/dotfiles` via stow, so **editing the file in `~/.config/...` edits the repo**.
 
@@ -224,9 +241,9 @@ mv ~/.config/foo/* ~/dotfiles/foo/.config/foo/   # if one already exists
 cd ~/dotfiles && stow foo
 ```
 
-Add the tool to `Brewfile` and the package name to the `stow` line in the README.
+Add the tool to `Brewfile`, the package name to `PACKAGES` in `install.sh`, and a row to the README's Layout table.
 
-## 5. Updating
+## 6. Updating
 
 One command updates everything this repo manages:
 
@@ -247,6 +264,7 @@ Not covered by the script, so do these by hand now and then:
 | What | How |
 |---|---|
 | Mason tools (language servers, formatters) | `:Mason`, then `U` |
+| Rex | updates itself; `dotup` only upgrades the Brewfile's formulae, not casks |
 | LazyVim starter files (`init.lua`, `lua/config/*`) | never auto-update; skim lazyvim.org/news for breaking changes |
 
 If an nvim update breaks something:

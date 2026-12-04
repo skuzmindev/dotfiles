@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(zsh starship ghostty nvim lazygit tmux)
+PACKAGES=(zsh starship ghostty nvim lazygit tmux rex)
 PYTHON=3.13
 UV_TOOLS=(ruff mypy pre-commit)
 

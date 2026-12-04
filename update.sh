@@ -5,10 +5,8 @@ cd "$(dirname "$0")"
 
 echo "==> brew"
 brew update
-# only the formulae listed in the Brewfile, not everything on the machine;
-# `brew install` installs missing ones and upgrades outdated ones
-# shellcheck disable=SC2046 # one argument per formula is the point
-brew install $(awk -F'"' '/^brew /{print $2}' Brewfile)
+# installs missing and upgrades outdated Brewfile entries only, casks included
+brew bundle --file=Brewfile
 brew cleanup
 
 echo "==> rust and uv tools"

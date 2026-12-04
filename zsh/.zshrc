@@ -5,6 +5,13 @@ path=("$HOME/.local/bin" $path)
 # VS Code's `code` command
 [ -d "/Applications/Visual Studio Code.app" ] && path+=("/Applications/Visual Studio Code.app/Contents/Resources/app/bin")
 
+# Completion system; brew's site-functions are already on fpath from .zprofile
+autoload -Uz compinit && compinit
+
+HISTSIZE=50000
+SAVEHIST=50000
+setopt share_history hist_ignore_all_dups
+
 PLUGINS_DIR="$HOME/.zsh/plugins"
 
 ensure_plugin() {

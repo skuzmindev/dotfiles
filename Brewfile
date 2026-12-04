@@ -23,14 +23,9 @@ brew "gopls"
 brew "node"
 brew "pnpm"
 brew "bun"
-brew "typescript"
 brew "uv"
 brew "cmake"
 brew "ninja"
 brew "pkgconf"
-
-# libraries
-brew "argon2"
-brew "pango"
 
 cask "rex-app"

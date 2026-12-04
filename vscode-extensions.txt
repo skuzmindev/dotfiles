@@ -3,8 +3,6 @@ bradlc.vscode-tailwindcss
 charliermarsh.ruff
 davidanson.vscode-markdownlint
 dbaeumer.vscode-eslint
-formulahendry.auto-close-tag
-formulahendry.auto-rename-tag
 github.vscode-github-actions
 github.vscode-pull-request-github
 golang.go

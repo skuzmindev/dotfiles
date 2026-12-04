@@ -1,14 +1,12 @@
 {
   // --- Interface & General Settings ---
-  "workbench.colorTheme": "Light 2026",
+  "workbench.preferredLightColorTheme": "Light 2026",
   "window.autoDetectColorScheme": true,
   "workbench.iconTheme": "material-icon-theme",
   "editor.accessibilitySupport": "on",
   
   // --- AI & Cloud Helpers ---
   "claudeCode.preferredLocation": "panel",
-  "chat.agentSessions.migrateLegacyCopilotCli": true,
-  "chat.mcp.gallery.enabled": true,
   "chat.disableAIFeatures": true,
   
   // --- Source Control & Serialization ---

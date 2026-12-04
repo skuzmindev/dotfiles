@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-PACKAGES=(zsh starship ghostty nvim lazygit tmux rex)
+PACKAGES=(zsh starship nvim lazygit rex)
 PYTHON=3.13
 UV_TOOLS=(ruff mypy pre-commit)
 
@@ -24,8 +24,6 @@ eval "$(/opt/homebrew/bin/brew shellenv bash)"
 grep -qs 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv zsh)"' >> ~/.zprofile
 
 echo "==> brew bundle"
-# a Ghostty installed from its website is not a cask, and bundle would fail on it
-[ -d /Applications/Ghostty.app ] && ! brew list --cask ghostty >/dev/null 2>&1 && export HOMEBREW_BUNDLE_CASK_SKIP=ghostty
 brew bundle --file=Brewfile
 
 echo "==> stow"

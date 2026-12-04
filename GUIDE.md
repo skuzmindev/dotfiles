@@ -5,14 +5,13 @@ The README says how to install. This says how to **use** it and how to **learn**
 The tools stack like this:
 
 ```
-Ghostty (terminal window)
+Rex (terminal: sessions, tabs, panes)
   └─ zsh + starship (shell, prompt)
-       └─ tmux (sessions, windows, panes that survive closing the window)
-            ├─ nvim / LazyVim (edit code)
-            └─ lazygit (git, also opens inside nvim with <Space>gg)
+       ├─ nvim / LazyVim (edit code)
+       └─ lazygit (git, also opens inside nvim with <Space>gg)
 ```
 
-You can learn them in any order, but this one is least painful: **shell → nvim → lazygit → tmux**.
+You can learn them in any order, but this one is least painful: **shell → nvim → lazygit**.
 
 ## The rules for learning
 
@@ -20,7 +19,7 @@ You can learn them in any order, but this one is least painful: **shell → nvim
 2. **Learn a few keys at a time.** Five new keys per day is plenty. A cheat sheet of 100 keys teaches nothing.
 3. **Don't customise yet.** Run the defaults for two weeks. Change only what repeatedly annoys you.
 4. **When you do something clumsy, look up the better way once.** Holding `j` to go down 20 lines? Look up `20j`, `}` and `Ctrl-d`. Then use it.
-5. **Let the tools teach you.** which-key (nvim), `?` (lazygit) and `prefix ?` (tmux) all list their own keys.
+5. **Let the tools teach you.** which-key (nvim) and `?` (lazygit) list their own keys.
 
 ## Week plan
 
@@ -29,8 +28,7 @@ You can learn them in any order, but this one is least painful: **shell → nvim
 | Day 1 | `:Tutor` in nvim (30 min) | move, delete, change, undo, save and quit without thinking |
 | Days 2-5 | Edit only in nvim | open a project, find a file, grep, jump around, edit, save |
 | Week 2 | Lazygit | commit, push, switch branch, and undo a mistake without leaving it |
-| Week 3 | tmux | keep a session running, detach, come back, split panes |
-| Week 4 | Customise | add one option, one keymap and one plugin extra, and commit them |
+| Week 3 | Customise | add one option, one keymap and one plugin extra, and commit them |
 
 ---
 
@@ -48,7 +46,7 @@ Already set up in `zsh/.zshrc`. Things you get for free:
 | `lg` | open lazygit |
 | (typing) | grey autosuggestion from history, press `→` to accept |
 
-`Alt-C` does nothing right now: on macOS, Ghostty types `ç` for Option+C unless `macos-option-as-alt = true` is set in `ghostty/.config/ghostty/config`. Add that line if you want it (it also affects Option in nvim and tmux), or ignore it and use `Ctrl-T` / `cd` instead.
+`Alt-C` may type `ç` instead: on macOS, Option+C types `ç` unless the terminal treats Option as Alt. Turn that on in the terminal if it offers it (it also affects Option in nvim), or use `Ctrl-T`, `z` or `cd` instead.
 
 ## 2. Neovim with LazyVim
 
@@ -207,42 +205,7 @@ In the commits panel:
 
 Safety net: **`z` undoes your last git action** (and `Ctrl-z` redoes), including bad rebases. Learn this before you try anything fancy.
 
-## 4. tmux
-
-tmux keeps your terminals alive when you close the window or lose SSH. Concepts: a **session** holds **windows** (like tabs), each split into **panes**.
-
-Every command is `Ctrl-b`, release, then the key. Mouse is on, so you can click panes and scroll while you learn.
-
-### From the shell
-
-| Command | Action |
-|---|---|
-| `tmux new -s work` | new named session |
-| `tmux ls` | list sessions |
-| `tmux a -t work` | attach (`tmux a` for the latest) |
-| `tmux kill-session -t work` | delete it |
-
-### Inside tmux (after `Ctrl-b`)
-
-| Key | Action |
-|---|---|
-| `d` | **detach** (everything keeps running) |
-| `c` | new window |
-| `1`-`9` | go to window N (numbering starts at 1) |
-| `n` / `p` | next / previous window |
-| `,` | rename window |
-| `%` / `"` | split side by side / stacked |
-| arrow keys | move between panes |
-| `z` | zoom a pane full-screen (again to restore) |
-| `x` / `&` | close pane / window |
-| `s` / `w` | pick a session / window from a tree |
-| `[` | copy mode: `/` searches, `Space` starts selecting, `Enter` copies, `q` quits |
-| `?` | list every key binding |
-| `:` | command prompt |
-
-Simple habit to start: one session per project, nvim in one pane, a shell in another, lazygit in a third window.
-
-## 5. Dotfiles workflow
+## 4. Dotfiles workflow
 
 Every config is a symlink into `~/dotfiles` via stow, so **editing the file in `~/.config/...` edits the repo**.
 
@@ -263,7 +226,7 @@ cd ~/dotfiles && stow foo
 
 Add the tool to `Brewfile` and the package name to the `stow` line in the README.
 
-## 6. Updating
+## 5. Updating
 
 One command updates everything this repo manages:
 
@@ -276,7 +239,6 @@ It runs, in order:
 1. `brew update`, then installs or upgrades only the formulae in the `Brewfile` (not everything on your machine) and cleans up old versions.
 2. `git pull --ff-only` in each zsh plugin under `~/.zsh/plugins/`.
 3. Neovim plugins (`:Lazy sync`, which includes LazyVim itself) and treesitter parsers, headless.
-4. A reminder to restart tmux if the running server is older than the installed version.
 
 It **never commits**. When it finishes, it prints `git status`. If `nvim/.config/nvim/lazy-lock.json` changed, open nvim and check that things still work. Then commit it (`lg` in `~/dotfiles`). The "already installed" warnings from brew are harmless.
 
@@ -285,7 +247,6 @@ Not covered by the script, so do these by hand now and then:
 | What | How |
 |---|---|
 | Mason tools (language servers, formatters) | `:Mason`, then `U` |
-| Ghostty | Ghostty menu, Check for Updates (it was installed manually, not via brew) |
 | LazyVim starter files (`init.lua`, `lua/config/*`) | never auto-update; skim lazyvim.org/news for breaking changes |
 
 If an nvim update breaks something:
@@ -294,8 +255,6 @@ If an nvim update breaks something:
 cd ~/dotfiles && git checkout nvim/.config/nvim/lazy-lock.json   # back to the committed versions
 # then in nvim: :Lazy restore
 ```
-
-After upgrading tmux, detach and run `tmux kill-server`. Otherwise the old server keeps running and a newer client can refuse to attach ("protocol version mismatch").
 
 Rhythm: run `dotup` about once a month, use nvim for a day, then commit the lockfile.
 
@@ -307,7 +266,7 @@ Rhythm: run `dotup` about once a month, use nvim for a day, then commit the lock
 | `:help user-manual` | the official, surprisingly readable manual (`:help <topic>`, `Ctrl-]` follows links) |
 | lazyvim.org | LazyVim keymaps, extras and configuration |
 | `<Space>sk` | search every keymap actually loaded on your machine. It beats any list, including this one. |
-| `?` in lazygit, `Ctrl-b ?` in tmux | each tool's own live cheat sheet |
+| `?` in lazygit | its own live cheat sheet |
 | github.com/jesseduffield/lazygit (docs/) | full lazygit keybinding reference |
 | *Practical Vim* (Drew Neil) | the book to read once the basics feel natural |
 | vim-be-good (nvim plugin), vim-adventures.com | drills and games for motions |

@@ -22,10 +22,5 @@ echo "==> nvim plugins and treesitter parsers"
 nvim --headless "+Lazy! sync" "+lua require('nvim-treesitter').update():wait(300000)" +qa
 echo
 
-# a running tmux server keeps the old version until restarted
-if tmux info >/dev/null 2>&1 && [ "$(tmux display-message -p '#{version}')" != "$(tmux -V | cut -d' ' -f2)" ]; then
-  echo "NOTE: tmux was upgraded; detach and run 'tmux kill-server' to pick it up."
-fi
-
 echo "==> done; changes in the repo:"
 git status --short

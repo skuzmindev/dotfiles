@@ -1,6 +1,6 @@
 # Roadmap
 
-An 8-week plan to get fluent with this setup: **Ghostty + zsh, Neovim (LazyVim), lazygit, tmux**. Budget about **20-30 minutes a day**, plus doing your normal work in these tools. Tick boxes as you go (edit this file, it's yours).
+A 7-week plan to get fluent with this setup: **Rex + zsh, Neovim (LazyVim), lazygit**. Budget about **20-30 minutes a day**, plus doing your normal work in these tools. Tick boxes as you go (edit this file, it's yours).
 
 `GUIDE.md` is the reference for keys and concepts. This file is the *order* and the *exercises*.
 
@@ -16,7 +16,7 @@ An 8-week plan to get fluent with this setup: **Ghostty + zsh, Neovim (LazyVim),
 
 ## Week 0: Sanity check (10 minutes, once)
 
-- [ ] Open a new terminal. `nvim --version` and `lazygit --version` and `tmux -V` all work.
+- [ ] Open a new terminal. `nvim --version` and `lazygit --version` both work.
 - [ ] `nvim` opens the LazyVim dashboard with no red errors. `:checkhealth` has no scary errors (the luarocks warning is fine).
 - [ ] `lg` opens lazygit inside a repo. `dotup` exists as a command.
 
@@ -84,36 +84,21 @@ If anything fails, fix it now (see README setup and GUIDE "Updating").
 
 ---
 
-## Week 5: tmux
-
-**Goal:** never lose a terminal session again.
-
-- [ ] **Day 1:** `tmux new -s play`, create windows (`Ctrl-b c`), switch (`Ctrl-b 1..9`, `n`, `p`), rename (`Ctrl-b ,`).
-- [ ] **Day 2:** Panes: `Ctrl-b %` and `"`, move with arrows, zoom with `z`, close with `x`. Click around too; mouse is on.
-- [ ] **Day 3:** **Detach and reattach:** `Ctrl-b d`, then `tmux a`. Close the terminal window entirely, open a new one, reattach. This is the whole point of tmux.
-- [ ] **Day 4:** Multiple sessions: `tmux new -s <project>`, `Ctrl-b s` to switch, `tmux ls`, `tmux kill-session -t <name>`.
-- [ ] **Day 5:** Copy mode: `Ctrl-b [`, `/` to search, `Space` to select, `Enter` to copy, `q` to exit. Scroll back through long output.
-- [ ] **Day 6:** Layout for a real project: nvim in the big pane, a shell on the side, lazygit in a second window.
-
-**Checkpoint:** start a long command, detach, close the terminal, reattach, and see it still running. Set up a project session in under a minute.
-
----
-
-## Week 6: Put it together
+## Week 5: Put it together
 
 **Goal:** the three tools feel like one environment.
 
-- [ ] One tmux session per project, always. Start work with `tmux new -s <name>` (or `tmux a -t <name>`).
-- [ ] Inside it: window 1 = nvim, window 2 = lazygit (or `<Space>gg` from nvim), window 3 = shell for running things.
-- [ ] Do a full feature end-to-end this way: branch in lazygit, code in nvim with LSP, run in the shell pane, commit in lazygit, push.
+- [ ] One Rex session per project, always. `shift+cmd+k` opens the session picker.
+- [ ] Inside it: tab 1 = nvim, tab 2 = lazygit (or `<Space>gg` from nvim), tab 3 = shell for running things.
+- [ ] Do a full feature end-to-end this way: branch in lazygit, code in nvim with LSP, run in the shell tab, commit in lazygit, push.
 - [ ] Do it **three times** on three different tasks. By the third, you shouldn't be thinking about the tools.
-- [ ] Note what's slow or annoying. That list is your customisation backlog for week 7.
+- [ ] Note what's slow or annoying. That list is your customisation backlog for week 6.
 
 **Checkpoint:** you completed a real task without touching any GUI editor or git client.
 
 ---
 
-## Week 7: Customise
+## Week 6: Customise
 
 **Goal:** make it yours, in small commits, with the repo as a safety net.
 
@@ -123,7 +108,7 @@ Rule: **one change at a time, commit each**, so you can roll back.
 - [ ] **Day 2:** `lua/config/keymaps.lua`: add one keymap from your annoyance list.
 - [ ] **Day 3:** `:LazyExtras`: enable two more extras that match how you work (formatting, linting, test runner, markdown, ...). Read each extra's page on lazyvim.org first.
 - [ ] **Day 4:** `lua/plugins/`: add one plugin from the web, or override a LazyVim plugin's options (use `lua/plugins/example.lua` as the template).
-- [ ] **Day 5:** tmux: add 1-2 lines to `tmux.conf` (a reload key, a nicer status bar, pane navigation keys). Reload with `Ctrl-b :` then `source-file ~/.config/tmux/tmux.conf`.
+- [ ] **Day 5:** Rex: add 1-2 key bindings to `~/.config/rex/init.lua` with `rex.bind`, then choose Reload Config in Rex.
 - [ ] **Day 6:** lazygit: browse `lazygit -c` (the default config) and set one thing in your `config.yml` (theme, paging, a custom command).
 - [ ] **Day 7:** Run `dotup`, check that everything still works, and commit the lockfile.
 
@@ -131,7 +116,7 @@ Rule: **one change at a time, commit each**, so you can roll back.
 
 ---
 
-## Week 8: Level up (pick what fits you)
+## Week 7: Level up (pick what fits you)
 
 Choose **three** of these, one every few days:
 
@@ -141,14 +126,14 @@ Choose **three** of these, one every few days:
 - [ ] **Quickfix and search/replace across a project:** `<Space>sg` grep, `<Space>sr`, then work through results.
 - [ ] **Debugger and tests:** enable the `dap.core` and `test.core` extras and run a test from nvim.
 - [ ] **Lazygit power use:** interactive rebase to clean up a real branch before a PR; use `bisect` or worktrees.
-- [ ] **tmux automation:** a shell script that creates your usual project layout in one command.
+- [ ] **Rex automation:** a shell script that uses the `rex` command to open your usual project layout in one go.
 - [ ] **Read `:help user-manual`** (the first few chapters). It fills the gaps no cheat sheet does.
 
 **Checkpoint:** you taught yourself something that isn't in this roadmap.
 
 ---
 
-## After week 8
+## After week 7
 
 - Keep the daily "clumsy thing" note going. It's how fluency keeps growing.
 - Run `dotup` monthly (see `GUIDE.md`, "Updating").
@@ -159,10 +144,9 @@ Choose **three** of these, one every few days:
 
 | Problem | Do this |
 |---|---|
-| Forgot a key | `<Space>sk` (nvim), `?` (lazygit), `Ctrl-b ?` (tmux) |
+| Forgot a key | `<Space>sk` (nvim), `?` (lazygit) |
 | Stuck in a weird nvim state | `Esc Esc`, then `:q!` if you must |
 | Plugin error | `:Lazy` (look for red), `:checkhealth` |
 | Update broke something | `git checkout nvim/.config/nvim/lazy-lock.json`, then `:Lazy restore` |
 | Git mess | In lazygit, press `z` before doing anything else |
-| tmux won't attach after an upgrade | `tmux kill-server` and start again |
 | Don't know what a command does | `:help <thing>`, or search "LazyVim <thing>" |

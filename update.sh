@@ -7,6 +7,13 @@ echo "==> brew"
 brew update
 # installs missing and upgrades outdated Brewfile entries only, casks included
 brew bundle --file=Brewfile
+# bundle leaves the libraries those formulae link against stale (an old libgit2 broke eza);
+# guarded because `brew upgrade` with no names upgrades everything on the machine
+# shellcheck disable=SC2046 # one argument per formula is the point
+deps=$(comm -12 <(brew deps --union --installed $(brew bundle list --formula --file=Brewfile) | sort -u) \
+  <(brew outdated --formula --quiet | sort))
+# shellcheck disable=SC2086 # same
+[ -z "$deps" ] || brew upgrade $deps
 brew cleanup
 
 echo "==> rust and uv tools"

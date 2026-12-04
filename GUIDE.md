@@ -245,7 +245,7 @@ dotup        # alias for ~/dotfiles/update.sh
 
 It runs, in order:
 
-1. `brew update`, then `brew bundle`: installs or upgrades only what the `Brewfile` lists (not everything on your machine), and cleans up old versions.
+1. `brew update`, then `brew bundle`: installs or upgrades only what the `Brewfile` lists (not everything on your machine), then upgrades the libraries those depend on, and cleans up old versions.
 2. `rustup update` and `uv tool upgrade --all` (Rust toolchain; ruff, mypy, pre-commit).
 3. `git pull --ff-only` in each zsh plugin under `~/.zsh/plugins/`.
 4. Neovim plugins (`:Lazy sync`, which includes LazyVim itself) and treesitter parsers, headless.

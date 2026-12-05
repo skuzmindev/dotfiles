@@ -45,7 +45,7 @@ if command -v fzf >/dev/null 2>&1; then
     --layout=reverse
     --border
     --inline-info
-    --preview '[ -d {} ] && tree -C {} | head -50 || bat --color=always --style=numbers --line-range=:50 {} 2>/dev/null || head -50 {}'
+    --preview '[ -d {} ] && tree -C {} | head -50 || head -50 {}'
   "
   eval "$(fzf --zsh)"
 fi
@@ -65,11 +65,6 @@ if command -v lazygit >/dev/null 2>&1; then
 fi
 
 alias dotup="$HOME/dotfiles/update.sh"
-
-# z <part of a dir name> jumps there, zi picks from a list; zoxide wants to init last
-if command -v zoxide >/dev/null 2>&1; then
-  eval "$(zoxide init zsh)"
-fi
 
 # Machine-specific config (PATH etc.), not tracked in this repo
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

@@ -48,7 +48,7 @@ jobs:
         run: |
           env -i HOME="$HOME" TERM=xterm zsh -lic '
             set -e
-            for t in brew python3 cargo rustc ruff mypy pre-commit node pnpm go nvim stow rex bat zoxide shellcheck; do
+            for t in brew python3 cargo rustc ruff mypy pre-commit node pnpm go nvim stow rex shellcheck; do
               command -v "$t" >/dev/null || { echo "missing: $t"; exit 1; }
               printf "%-11s %s\n" "$t" "$(command -v "$t")"
             done

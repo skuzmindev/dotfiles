@@ -23,7 +23,7 @@ You can learn them in any order, but this one is least painful: **shell → nvim
 
 ---
 
-## 1. Shell (zsh, starship, eza, fzf, zoxide, bat)
+## 1. Shell (zsh, starship, eza, fzf)
 
 Already set up in `zsh/.zshrc`. Things you get for free:
 
@@ -35,12 +35,10 @@ Already set up in `zsh/.zshrc`. Things you get for free:
 | `Alt-C` | fuzzy find a directory and `cd` into it |
 | `vi`, `vim` | open nvim |
 | `lg` | open lazygit |
-| `z <part of a name>` | jump to a directory you've visited before (zoxide); `zi` picks from a list |
-| `bat <file>` | read a file with syntax highlighting and line numbers |
 | `Tab` | complete commands, flags, paths, branches (git, brew, gh, ...) |
 | (typing) | grey autosuggestion from history, press `→` to accept |
 
-`Alt-C` may type `ç` instead: on macOS, Option+C types `ç` unless the terminal treats Option as Alt. Turn that on in the terminal if it offers it (it also affects Option in nvim), or use `Ctrl-T`, `z` or `cd` instead.
+`Alt-C` may type `ç` instead: on macOS, Option+C types `ç` unless the terminal treats Option as Alt. Turn that on in the terminal if it offers it (it also affects Option in nvim), or use `Ctrl-T` or `cd` instead.
 
 The prompt is starship's Pure style: directory, git branch and status, language versions inside a project, and how long the last command took; `❯` turns red after a failed command. It uses only the terminal's 16 colors, so it follows the theme in light and dark mode.
 

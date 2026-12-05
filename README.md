@@ -29,14 +29,6 @@ Update everything (brew, rustup, uv tools, zsh plugins, nvim plugins) with `dotu
 
 ## Cheat sheet
 
-**Shell**
-
-| Command | Action |
-|---|---|
-| `z dotf` | jump to the best-matching directory you have visited (zoxide) |
-| `zi` | pick a visited directory from a list |
-| `bat file` | show a file with syntax highlighting and line numbers |
-
 **Rex** (config: `~/.config/rex/init.lua`; after editing it, choose Reload Config in Rex)
 
 | Key | Action |

@@ -1,16 +1,27 @@
 {
-  // --- Interface & General Settings ---
+  // --- Interface & General ---
   "workbench.preferredLightColorTheme": "Light 2026",
   "window.autoDetectColorScheme": true,
   "workbench.iconTheme": "material-icon-theme",
+  "workbench.experimental.modernUIEditorTabStyle": "pill",
+  "workbench.experimental.modernUIUppercaseViewHeaders": true,
   "editor.accessibilitySupport": "on",
-  
-  // --- AI & Cloud Helpers ---
+  "editor.linkedEditing": true,
+  "editor.formatOnSave": true,
+
+  // --- Vim (same leader as LazyVim) ---
+  "vim.leader": "<space>",
+  "vim.useSystemClipboard": true,
+
+  // --- AI ---
   "claudeCode.preferredLocation": "panel",
+  "claudeCode.hideOnboarding": true,
   "chat.disableAIFeatures": true,
-  
-  // --- Source Control & Serialization ---
+
+  // --- TypeScript ---
   "js/ts.experimental.useTsgo": true,
+
+  // --- YAML ---
   "yaml.disableSchemaDetection": [
     "**/.github/workflows/*.yml",
     "**/.github/workflows/*.yaml",
@@ -20,14 +31,13 @@
     "**/.forgejo/workflows/*.yaml"
   ],
 
-  // --- Python Optimization (Pylance + Ruff Setup) ---
+  // --- Python (Pylance + Ruff) ---
   "python.languageServer": "Pylance",
   "python.analysis.enableDjangoSupport": true,
   "python.analysis.typeCheckingMode": "basic",
-  
+
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
       "source.organizeImports.ruff": "explicit"
@@ -39,15 +49,12 @@
     "notebook.source.organizeImports": "explicit"
   },
 
-  // --- C/C++ (Apple clang + clangd from the Command Line Tools) ---
-  "C_Cpp.intelliSenseEngine": "disabled",
+  // --- C/C++ (clangd and Apple clang from Xcode) ---
   "clangd.arguments": [
     "--background-index",
     "--clang-tidy",
     "--header-insertion=iwyu",
     "-j=4"
   ],
-  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
-  "editor.linkedEditing": true,
-  "claudeCode.hideOnboarding": true
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json"
 }

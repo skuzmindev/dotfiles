@@ -56,5 +56,7 @@
     "--header-insertion=iwyu",
     "-j=4"
   ],
-  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json"
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  // one-click debug (Shift+F5) defaults to cpptools, which is not installed; use CodeLLDB
+  "cmake.debugConfig": { "type": "lldb" }
 }

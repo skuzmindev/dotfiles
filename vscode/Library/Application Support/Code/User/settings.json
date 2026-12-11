@@ -3,24 +3,19 @@
   "workbench.preferredLightColorTheme": "Light 2026",
   "window.autoDetectColorScheme": true,
   "workbench.iconTheme": "material-icon-theme",
-  "workbench.experimental.modernUIEditorTabStyle": "pill",
   "workbench.experimental.modernUIUppercaseViewHeaders": true,
   "editor.accessibilitySupport": "on",
   "editor.linkedEditing": true,
   "editor.formatOnSave": true,
-
   // --- Vim (same leader as LazyVim) ---
   "vim.leader": "<space>",
   "vim.useSystemClipboard": true,
-
   // --- AI ---
   "claudeCode.preferredLocation": "panel",
   "claudeCode.hideOnboarding": true,
   "chat.disableAIFeatures": true,
-
   // --- TypeScript ---
   "js/ts.experimental.useTsgo": true,
-
   // --- YAML ---
   "yaml.disableSchemaDetection": [
     "**/.github/workflows/*.yml",
@@ -30,12 +25,10 @@
     "**/.forgejo/workflows/*.yml",
     "**/.forgejo/workflows/*.yaml"
   ],
-
   // --- Python (Pylance + Ruff) ---
   "python.languageServer": "Pylance",
   "python.analysis.enableDjangoSupport": true,
   "python.analysis.typeCheckingMode": "basic",
-
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {
@@ -48,7 +41,6 @@
     "notebook.source.fixAll": "explicit",
     "notebook.source.organizeImports": "explicit"
   },
-
   // --- C/C++ (clangd and Apple clang from Xcode) ---
   "clangd.arguments": [
     "--background-index",
@@ -58,5 +50,8 @@
   ],
   "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
   // one-click debug (Shift+F5) defaults to cpptools, which is not installed; use CodeLLDB
-  "cmake.debugConfig": { "type": "lldb" }
+  "cmake.debugConfig": {
+    "type": "lldb"
+  },
+  "window.density.layout": "compact"
 }
